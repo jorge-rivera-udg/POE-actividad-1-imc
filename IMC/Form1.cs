@@ -46,14 +46,25 @@ namespace IMC
                 txtPeso.Text = "";
                 return;
             }
-
+            if(altura <= 0)
+            {
+                lblErrores.Text = "La estatura debe ser\nun número positivo.";
+                txtEstatura.Text = "";
+                return;
+            }
+            if(peso <= 0)
+            {
+                lblErrores.Text = "El peso debe ser\nun número positivo.";
+                txtPeso.Text = "";
+                return;
+            }
             double imc = calcularIMC(peso, altura);
             Console.WriteLine(imc);
 
             string categoria = determinarCategoriaIMC(imc);
             Console.WriteLine(categoria);
 
-            lblResultado.Text = string.Format("IMC: {0:F1},\nCategoría: {1}", 
+            lblResultado.Text = string.Format("IMC: {0:F2},\nCategoría: {1}", 
                 imc.ToString("N",new CultureInfo("en-US")), categoria);
         }
 
